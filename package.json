@@ -28,21 +28,21 @@
     "install-chrome": "puppeteer browsers install chrome"
   },
   "dependencies": {
-    "@zorilla/puppeteer-extra": "^1.0.2",
-    "@zorilla/puppeteer-extra-plugin-adblocker": "^1.0.3",
-    "@zorilla/puppeteer-extra-plugin-stealth": "^1.0.4",
-    "@zorilla/puppeteer-extra-plugin-user-data-dir": "^1.0.2",
-    "@zorilla/puppeteer-extra-plugin-user-preferences": "^1.0.2"
+    "@zorilla/puppeteer-extra": "^2.0.1",
+    "@zorilla/puppeteer-extra-plugin-adblocker": "^2.0.0",
+    "@zorilla/puppeteer-extra-plugin-stealth": "^2.0.0",
+    "@zorilla/puppeteer-extra-plugin-user-data-dir": "^2.0.0",
+    "@zorilla/puppeteer-extra-plugin-user-preferences": "^2.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.0.0",
+    "@types/node": "^26.1.1",
     "@yarnpkg/sdks": "^3.3.0",
-    "eslint": "^10.5.0",
-    "eslint-plugin-unicorn": "^68.0.0",
-    "puppeteer": "^25.2.0",
-    "tsdown": "^0.22.3",
+    "eslint": "^10.7.0",
+    "eslint-plugin-unicorn": "^72.0.0",
+    "puppeteer": "^25.3.0",
+    "tsdown": "^0.22.9",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.62.0"
+    "typescript-eslint": "^8.64.0"
   },
   "peerDependencies": {
     "puppeteer": "*"
