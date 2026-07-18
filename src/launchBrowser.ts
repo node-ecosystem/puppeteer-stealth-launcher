@@ -1,20 +1,27 @@
-import puppeteer from '@zorilla/puppeteer-extra'
+import { addExtra } from '@zorilla/puppeteer-extra'
 import AdblockerPlugin from '@zorilla/puppeteer-extra-plugin-adblocker'
 import StealthPlugin from '@zorilla/puppeteer-extra-plugin-stealth'
-import { type Browser, type LaunchOptions, DEFAULT_INTERCEPT_RESOLUTION_PRIORITY } from 'puppeteer'
+import vanillaPuppeteer, { type Browser, type LaunchOptions, DEFAULT_INTERCEPT_RESOLUTION_PRIORITY } from 'puppeteer'
 
-puppeteer.use(StealthPlugin())
+const launchBrowser = async (options: LaunchOptions & { hide?: boolean, filters?: string[] } = {}): Promise<Browser> => {
+  const { headless = false, hide = true, filters } = options
+  // TODO Remove any after the merge of https://github.com/zorillajs/zorilla/issues/122
+  const puppeteer = addExtra(vanillaPuppeteer as any)
 
-puppeteer.use(
-  AdblockerPlugin({
-    blockTrackersAndAnnoyances: true,
-    // Optionally enable Cooperative Mode for several request interceptors
-    interceptResolutionPriority: DEFAULT_INTERCEPT_RESOLUTION_PRIORITY
-  })
-)
+  puppeteer.use(StealthPlugin())
 
-const launchBrowser = async (options: LaunchOptions & { hide?: boolean } = {}): Promise<Browser> => {
-  const { headless = false, hide = true } = options
+  puppeteer.use(
+    AdblockerPlugin({
+      blockTrackersAndAnnoyances: true,
+      // Optionally enable Cooperative Mode for several request interceptors
+      interceptResolutionPriority: DEFAULT_INTERCEPT_RESOLUTION_PRIORITY,
+      ...filters && {
+        filters,
+        mergeFilters: true
+      }
+    })
+  )
+
   const args = [
     '--no-sandbox',
     '--disable-setuid-sandbox',

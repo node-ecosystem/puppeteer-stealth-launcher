@@ -34,6 +34,11 @@ const browser = await launchBrowser({
   headless: false, // Default is false
   args: ['--start-maximized'] // Additional launch arguments
   hide: false // Disable hide browser window
+  filters: [
+    '||example.com^', // block example.com
+    '@@||example.com/allow', // except for this specific path
+    'https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_adservers.txt'
+  ]
 })
 
 const page = await browser.newPage()
@@ -58,6 +63,7 @@ Default values:
   - `--disable-setuid-sandbox`
   - `--disable-search-engine-choice-screen`
   - `--disable-dev-shm-usage`
+- `filters` *(string[])*: An array of custom adblocker filter URLs. These are merged with the default tracker and annoyance blocklists. _Note: Browser instances are fully isolated, meaning you can safely launch multiple browsers with different filters simultaneously without conflicts._
 
 ## 📄 License
 
