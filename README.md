@@ -11,13 +11,13 @@ It uses the following plugins out of the box:
 You can install the package using your favorite package manager:
 
 ```sh
-# using npm
+# npm
 npm install puppeteer-stealth-launcher
 
-# using yarn
+# yarn
 yarn add puppeteer-stealth-launcher
 
-# using pnpm
+# pnpm
 pnpm add puppeteer-stealth-launcher
 ```
 
@@ -52,7 +52,7 @@ await browser.close()
 
 ## 🛠️ Options
 
-The `launchBrowser(options)` function accepts an optional configuration object as the Puppeteer [LaunchOptions](https://pptr.dev/browsers-api/browsers.launchoptions).
+The `launchBrowser(options)` function accepts an optional configuration object combining standard Puppeteer [LaunchOptions](https://pptr.dev/browsers-api/browsers.launchoptions).
 
 Default values:
 
@@ -64,6 +64,15 @@ Default values:
   - `--disable-search-engine-choice-screen`
   - `--disable-dev-shm-usage`
 - `filters` *(string[])*: An array of custom adblocker filter URLs. These are merged with the default tracker and annoyance blocklists. _Note: Browser instances are fully isolated, meaning you can safely launch multiple browsers with different filters simultaneously without conflicts._
+
+| Option | Type | Default | Description
+| - | - | - | -
+| `headless` | `boolean` | `false` | Whether to run the browser in headless mode.
+| `hide` | `boolean` | `true` | Appends `--window-position=-2400,-2400` to move the browser window off-screen, preventing user interaction while remaining non-headless.
+| `filters` | `string[]` | `undefined` | An array of custom adblocker filter URLs or raw syntax rules. These are merged with the default tracker/annoyance blocklists. _Instances are fully isolated, allowing different filters across concurrent browsers._
+| `args` | `string[]` | * | Additional command line arguments. Defaults to:<br>- `--no-sandbox`<br>- `--disable-setuid-sandbox`<br>- `--disable-search-engine-choice-screen`<br>- `--disable-dev-shm-usage`
+
+> \* Any other valid Puppeteer `LaunchOptions` passed to the function will be forwarded directly to the browser instance.
 
 ## 📄 License
 
